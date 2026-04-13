@@ -1,0 +1,48 @@
+{
+  "version": "1.0",
+  "meta": {
+    "project": "",
+    "repo": "",
+    "branch": "",
+    "commit": "",
+    "url": "https://example.com",
+    "environment": "",
+    "browserMode": "headless",
+    "auth": "none",
+    "generatedAt": "2026-04-13T00:00:00Z"
+  },
+  "summary": {
+    "totalBugs": 0,
+    "top3": ["BUG-001", "BUG-002", "BUG-003"],
+    "blocking": []
+  },
+  "bugs": [
+    {
+      "id": "BUG-001",
+      "title": "Example bug title",
+      "severity": "high",
+      "type": "functional",
+      "impact": "Example impact statement",
+      "repro": ["Step 1", "Step 2"],
+      "expected": "Expected behavior",
+      "actual": "Actual behavior",
+      "evidence": {
+        "screenshots": {
+          "before": "",
+          "after": "",
+          "annotatedSnapshot": ""
+        },
+        "consoleErrors": "",
+        "networkSummary": "",
+        "snapshotDiff": ""
+      },
+      "codeClues": {
+        "files": [],
+        "symbols": [],
+        "rootCause": "Example root cause hypothesis",
+        "minimalFixSuggestion": "Example minimal fix suggestion"
+      }
+    }
+  ]
+}
+

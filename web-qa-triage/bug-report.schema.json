@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://webagent.local/schemas/bug-report.schema.json",
+  "title": "WebAgent Bug Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "meta", "summary", "bugs"],
+  "properties": {
+    "version": { "type": "string", "minLength": 1 },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "browserMode", "auth", "generatedAt"],
+      "properties": {
+        "project": { "type": "string" },
+        "repo": { "type": "string" },
+        "branch": { "type": "string" },
+        "commit": { "type": "string" },
+        "url": { "type": "string", "minLength": 1 },
+        "environment": { "type": "string" },
+        "browserMode": { "type": "string", "enum": ["headless", "headed_cdp"] },
+        "auth": {
+          "type": "string",
+          "enum": ["none", "cdp_reuse", "cookie_import", "cookie_import_browser", "form_login"]
+        },
+        "generatedAt": { "type": "string", "minLength": 1 }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["totalBugs", "top3", "blocking"],
+      "properties": {
+        "totalBugs": { "type": "integer", "minimum": 0 },
+        "top3": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^BUG-\\d{3}$" },
+          "maxItems": 3
+        },
+        "blocking": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "bugs": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/bug" }
+    }
+  },
+  "$defs": {
+    "bug": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "severity", "type", "impact", "repro", "expected", "actual", "evidence", "codeClues"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^BUG-\\d{3}$" },
+        "title": { "type": "string", "minLength": 1 },
+        "severity": { "type": "string", "enum": ["critical", "high", "medium", "low"] },
+        "type": {
+          "type": "string",
+          "enum": ["functional", "interaction", "performance", "usability", "compatibility", "accessibility", "content", "security"]
+        },
+        "impact": { "type": "string", "minLength": 1 },
+        "repro": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 },
+        "expected": { "type": "string", "minLength": 1 },
+        "actual": { "type": "string", "minLength": 1 },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["screenshots", "consoleErrors", "networkSummary", "snapshotDiff"],
+          "properties": {
+            "screenshots": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["before", "after", "annotatedSnapshot"],
+              "properties": {
+                "before": { "type": "string" },
+                "after": { "type": "string" },
+                "annotatedSnapshot": { "type": "string" }
+              }
+            },
+            "consoleErrors": { "type": "string" },
+            "networkSummary": { "type": "string" },
+            "snapshotDiff": { "type": "string" }
+          }
+        },
+        "codeClues": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["files", "symbols", "rootCause", "minimalFixSuggestion"],
+          "properties": {
+            "files": { "type": "array", "items": { "type": "string" } },
+            "symbols": { "type": "array", "items": { "type": "string" } },
+            "rootCause": { "type": "string", "minLength": 1 },
+            "minimalFixSuggestion": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    }
+  }
+}
+

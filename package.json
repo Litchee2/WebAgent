@@ -1,0 +1,20 @@
+{
+  "name": "webagent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "web-agent": "./src/cli.mjs"
+  },
+  "scripts": {
+    "web-agent": "node src/cli.mjs",
+    "test": "node --test",
+    "check:bug-report": "node src/bug-report/validate.mjs web-qa-triage/bug-report-schema.example.json",
+    "fmt": "npx prettier -w ."
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "prettier": "^3.6.2"
+  }
+}
+
